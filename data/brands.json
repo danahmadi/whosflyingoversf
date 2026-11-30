@@ -90,5 +90,12 @@
     "logo": "logos/hyperbound.png",
     "color": "#000",
     "description": "An AI sales roleplay and coaching platform for revenue teams."
+  },
+  "Firefox": {
+    "match": "Firefox",
+    "url": "https://www.firefox.com",
+    "logo": "logos/firefox.png",
+    "color": "#ff7139",
+    "description": "Web browser from Mozilla."
   }
 }
