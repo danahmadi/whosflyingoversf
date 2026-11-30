@@ -29,6 +29,11 @@ def validate(root=ROOT):
     def read(name):
         try:return json.loads((root/'data'/name).read_text())
         except (ValueError,OSError) as exc:fail(name,str(exc));return None
+    review=read('review.json')
+    if not isinstance(review,dict):fail('review.json','expected an object')
+    else:
+        day(review.get('reviewed_on'),'review.json reviewed_on')
+        url(review.get('report_url'),'review.json report_url')
     brands=read('brands.json')
     if not isinstance(brands,dict):fail('brands.json','expected an object');brands={}
     for key,brand in brands.items():

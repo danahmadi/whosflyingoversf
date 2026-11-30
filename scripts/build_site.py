@@ -10,6 +10,7 @@ undated = [x for x in D['entries'] if not x['date']]
 body = hero("Who's flying over SF?", 'A record of the banners above San Francisco. Pick a day to see what was overhead, or explore flight tracks by brand.')
 body += f'''<main id="content" class="sightings-main">
 <div class="archive-meta">Sightings archive <span>Latest report: {date_label(D['latest'])}</span></div>
+<p class="small">Sources reviewed {date_label(D['review']['reviewed_on'])}. <a href="{e(D['review']['report_url'])}">Review scope and coverage</a>.</p>
 <div class="browse-layout"><div class="archive-panel"><div class="viewbar" id="viewbar" hidden><div class="view-toggle" role="group" aria-label="View"><button id="list-view" aria-pressed="true">Recent sightings</button><button id="calendar-view" aria-pressed="false">Calendar</button></div><p id="result-count" role="status" aria-live="polite"></p></div>
 <section id="recent" aria-label="Recent sightings"><div id="results">{''.join(evidence_card(x,D['brands']) for x in dated)}</div></section>
 <section id="calendar" class="cal" aria-label="Calendar" hidden><div class="nav"><button id="prev" aria-label="Previous month">‹</button><label for="month">Month<select id="month"></select></label><button id="next" aria-label="Next month">›</button></div><div id="grid" class="grid"></div><p class="small">Select a day to filter the map. Dots mark dates with recorded tracks; logos open sighting sources. A blank day may still have flown banners.</p></section>

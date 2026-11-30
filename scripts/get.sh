@@ -14,13 +14,15 @@ trap 'rm -rf "$tmp"' EXIT
 curl --fail --show-error --location "$base.aa" --output "$tmp/a"
 curl --fail --show-error --location "$base.ab" --output "$tmp/b"
 cat "$tmp/a" "$tmp/b" > "$tmp/archive.tar"
-python3 - "$tmp/archive.tar" "$out" <<'PY'
+python3 - "$tmp/archive.tar" "$out" "$root/scripts" <<'PY'
 import sys,tarfile,pathlib
-allowed={'aa3b5a','a783b4','aaec64','a06bba','ad9518','a2ca97'}
+sys.path.insert(0,sys.argv[3])
+from detect import TAILS
+allowed={f'trace_full_{code}.json' for code in TAILS}
 with tarfile.open(sys.argv[1]) as archive:
     for member in archive:
         name=pathlib.PurePosixPath(member.name).name
-        if member.isfile() and name in {f'trace_full_{code}.json' for code in allowed}:
+        if member.isfile() and name in allowed:
             with archive.extractfile(member) as source:
                 (pathlib.Path(sys.argv[2])/name).write_bytes(source.read())
 PY
