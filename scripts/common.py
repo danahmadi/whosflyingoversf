@@ -74,6 +74,10 @@ def load_data():
         # Same-day reports are leads, never a confirmed advertiser-to-aircraft match.
         flight = {k: original[k] for k in ('tail','date','track')}
         flight['candidates'] = sorted(set(by_day[flight['date']]))
+        if 'match' in original:
+            flight['match'] = original['match']
+            flight['candidates'] = sorted(set(flight['candidates']) | {original['match']['brand']})
+            flight['window'] = original['start'] + '–' + original['end'] + ' PT'
         flights.append(flight)
     dated = [item['date'] for item in entries if item['date']]
     return dict(brands=brands, entries=entries, flights=flights, latest=max(dated, default=''), excluded=excluded, review=review)
