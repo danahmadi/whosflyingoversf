@@ -46,7 +46,7 @@
       (!selectedBrand || flight.candidates.includes(selectedBrand))
     );
     $('brand-context').hidden = !selectedBrand;
-    $('brand-context').textContent = selectedBrand ? `Tracks from days ${names[selectedBrand]} was sighted. Aircraft match unconfirmed.` : '';
+    $('brand-context').textContent = selectedBrand === 'Firefox' ? 'Our best guesses: two likely Firefox flights on Nov 20 and one possible flight on Nov 19. Select a route for details.' : selectedBrand ? `Tracks from days ${names[selectedBrand]} was sighted. Aircraft match unconfirmed.` : '';
     if (heat) map.removeLayer(heat);
     // Preserve the classic heat palette, but require substantially more
     // overlapping observations before a location reaches red.
@@ -61,7 +61,13 @@
     if (embedded ? !!selectedDay : $('tracks').checked) selected.forEach((flight, index) => {
       const content = el('div','');
       content.append(el('strong',`${flight.date} · ${flight.tail}`));
-      content.append(el('p',flight.candidates.length ? 'Brands reported that day: ' + flight.candidates.map(brand => names[brand] || brand).join(', ') + '. Aircraft match unconfirmed.' : 'No dated brand report in this archive.'));
+      if (flight.match) {
+        content.append(el('p', flight.match.confidence + ' Firefox banner flight · ' + flight.window));
+        content.append(el('p', 'Our best guess based on the slow route near Moscone during Ignite. The anonymous track does not identify the advertiser.'));
+        const evidence = el('a', 'Compare the flight evidence');
+        evidence.href = 'https://github.com/danahmadi/whosflyingoversf/blob/main/docs/research/firefox-track-search-2026-11-30.md';
+        content.append(evidence);
+      } else content.append(el('p',flight.candidates.length ? 'Brands reported that day: ' + flight.candidates.map(brand => names[brand] || brand).join(', ') + '. Aircraft match unconfirmed.' : 'No dated brand report in this archive.'));
       const report = el('a','Add evidence for this date');
       report.href = 'https://github.com/danahmadi/whosflyingoversf/issues/new?' + new URLSearchParams({template:'sighting.yml',date:flight.date});content.append(report);
       L.polyline(flight.track,{pane:'tracks',color:trackColors[index % trackColors.length],weight:focused ? 2 : 1.5,opacity:focused ? .85 : .6,smoothFactor:1.2}).bindPopup(content).addTo(lines);
@@ -100,6 +106,7 @@
       $('tail').replaceChildren(new Option('All tracked aircraft',''));
       [...new Set(flights.map(flight=>flight.tail))].sort().forEach(tail=>$('tail').append(new Option(tail,tail)));
       resetDates();
+      if (selectedBrand === 'Firefox') $('tracks').checked = true;
       if (selectedDay) { $('from').value=selectedDay; $('to').value=selectedDay; $('tracks').checked=true; }
       $('map-filters').hidden=false;
       }
@@ -120,7 +127,7 @@
     $('reset-map-day').addEventListener('click', () => document.dispatchEvent(new CustomEvent('sighting-date-selected', {detail:{date:''}})));
     updateDayLabel();
   }
-  $('map-brand').addEventListener('change', () => {selectedBrand=$('map-brand').value;brandQuery();if(map)draw();});
+  $('map-brand').addEventListener('change', () => {selectedBrand=$('map-brand').value;if (!embedded && selectedBrand === 'Firefox') $('tracks').checked=true;brandQuery();if(map)draw();});
   $('retry-map').addEventListener('click',()=>{if(!window.L||!L.heatLayer)location.reload();else load();});
   load();
 })();

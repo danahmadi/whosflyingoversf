@@ -74,7 +74,7 @@ def validate(root=ROOT):
         if not isinstance(flight,dict):fail(where,'expected an object');continue
         day(flight.get('date'),where)
         tail=flight.get('tail')
-        if not isinstance(tail,str) or not re.fullmatch(r'[A-Z0-9-]+',tail):fail(where,'invalid aircraft registration')
+        if not isinstance(tail,str) or not re.fullmatch(r'(?:[A-Z0-9-]+|~[0-9a-f]{6})',tail):fail(where,'invalid aircraft registration')
         identity=(str(tail),str(flight.get('date')))
         if identity in seen:fail(where,'duplicate aircraft/date')
         seen.add(identity)
