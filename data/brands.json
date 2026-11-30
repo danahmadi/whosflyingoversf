@@ -97,5 +97,12 @@
     "logo": "logos/firefox.png",
     "color": "#ff7139",
     "description": "Web browser from Mozilla."
+  },
+  "Parloa": {
+    "match": "Parloa",
+    "url": "https://www.parloa.com/",
+    "logo": null,
+    "color": "#242424",
+    "description": "AI agents for customer service."
   }
 }

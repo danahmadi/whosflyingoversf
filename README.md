@@ -28,6 +28,7 @@ To report a sighting, use the [issue form](https://github.com/danahmadi/whosflyi
 - `data/brands.json`: names, matching prefixes, short descriptions, links and logos.
 - `data/flights.json`: legacy candidate tracks derived from the adsb.lol archive. The raw traces are not committed. Existing durations have not been reprocessed with the corrected detector and are excluded from public estimates.
 - `data/vendors.json`: operator and broker references.
+- `data/review.json`: last source-review date and a link to its scope, evidence and coverage limits. This date is separate from the latest observed flight date.
 
 ### Dates and locations
 
@@ -49,7 +50,7 @@ The downloader fetches the split daily archive and extracts the tracked aircraft
 
 ## Public estimates
 
-The site publishes dated sighting counts, source links, and clearly labeled campaign pricing examples. It does not assign inferred tracks to an advertiser or publish per-brand spending, fuel or carbon totals.
+The site publishes dated sighting counts, source links, campaign pricing examples, and explicitly labeled per-brand scenarios for flight hours, spending, fuel and carbon. Those scenarios multiply sighting-day counts by stated assumptions; they are not measured campaign totals and do not use legacy track durations. Inferred tracks are not assigned to an advertiser.
 
 Code: MIT. Data in `data/`: CC BY 4.0. Photos retain their original licenses; credits appear on the site and in `site/assets/credits.json`. Brand marks belong to their owners.
 

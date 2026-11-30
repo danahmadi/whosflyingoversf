@@ -39,6 +39,7 @@ def report_url(day='', brand=''):
 
 
 def load_data():
+    review = json.loads((ROOT / 'data/review.json').read_text())
     brands = json.loads((ROOT / 'data/brands.json').read_text())
     brands = {k: dict(v, label=v.get('label', k)) for k, v in brands.items()}
     brands['Unknown'] = dict(label='Unidentified banner', url=None, logo=None, color='#666666', description='The source does not identify the advertiser.')
@@ -75,7 +76,7 @@ def load_data():
         flight['candidates'] = sorted(set(by_day[flight['date']]))
         flights.append(flight)
     dated = [item['date'] for item in entries if item['date']]
-    return dict(brands=brands, entries=entries, flights=flights, latest=max(dated, default=''), excluded=excluded)
+    return dict(brands=brands, entries=entries, flights=flights, latest=max(dated, default=''), excluded=excluded, review=review)
 
 
 def header(current):

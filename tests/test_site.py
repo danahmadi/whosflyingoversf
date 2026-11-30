@@ -64,7 +64,7 @@ class ArchiveTests(unittest.TestCase):
             shutil.copytree(ROOT/'site/logos',root/'site/logos')
             path=root/'data/sightings.csv'
             with path.open(newline='') as handle:rows=list(csv.DictReader(handle))
-            rows[-1]['date_pt']='2026-02-30';rows[-1]['post_url']='javascript:alert(1)'
+            rows[-1]['date_precision']='day';rows[-1]['date_pt']='2026-02-30';rows[-1]['post_url']='javascript:alert(1)'
             with path.open('w',newline='') as f:
                 writer=csv.DictWriter(f,fieldnames=FIELDS);writer.writeheader();writer.writerows(rows)
             errors=validate(root)
@@ -77,7 +77,7 @@ class ArchiveTests(unittest.TestCase):
             for directory in ('data','scripts','site'):shutil.copytree(ROOT/directory,root/directory)
             path=root/'data/sightings.csv'
             with path.open(newline='') as handle:rows=list(csv.DictReader(handle))
-            row=dict(rows[-1],date_pt='2026-11-01',notes='</script><script>/*probe*/</script>',banner_text='<img src=x onerror=alert(1)>')
+            row=dict(rows[-1],date_pt='2026-11-01',date_precision='day',location='sf',confidence='high',notes='</script><script>/*probe*/</script>',banner_text='<img src=x onerror=alert(1)>')
             rows.append(row)
             with path.open('w',newline='') as f:
                 writer=csv.DictWriter(f,fieldnames=FIELDS);writer.writeheader();writer.writerows(rows)
