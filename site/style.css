@@ -126,3 +126,5 @@ th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--sky);font-
 .plane-control{display:block;padding:8px 0;margin-top:8px;min-height:44px;font-size:13px;background:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
 .plane-control:hover{color:var(--accent)}
 @media(prefers-reduced-motion:reduce),(hover:none){.cursor-plane,.plane-control{display:none}}
+
+.calendar-track-count{display:block;font-size:.75rem;font-weight:600;line-height:1.2;color:var(--ink);cursor:pointer}

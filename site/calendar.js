@@ -123,6 +123,8 @@
       box.classList.toggle('selected', selectedDate === key);
       if (trackDates.has(key)) dayButton.classList.add('has-tracks');
       box.append(dayButton);
+      const tracks = data.flights.filter(flight => flight.date === key).length;
+      if (tracks) box.append(el('span', tracks + (tracks === 1 ? ' track' : ' tracks'), 'calendar-track-count'));
       box.addEventListener('click', event => {
         if (event.target.closest('.day-entry')) return;
         selectDate(key);
@@ -163,7 +165,8 @@
   });
   function render() {
     const count = view === 'calendar' ? dated.filter(entry => entry.date.startsWith($('month').value)).length : dated.length;
-    $('result-count').textContent = `${count} dated sighting${count === 1 ? '' : 's'}${view === 'calendar' ? ' this month' : ''} · one entry per brand per day`;
+    const monthTracks = data.flights.filter(flight => flight.date.startsWith($('month').value)).length;
+    $('result-count').textContent = view === 'calendar' ? `${monthTracks} flight track${monthTracks === 1 ? '' : 's'} · ${count} dated banner sighting${count === 1 ? '' : 's'} this month` : `${count} dated sighting${count === 1 ? '' : 's'}${view === 'calendar' ? ' this month' : ''} · one entry per brand per day`;
     drawCalendar();
     showSelectedDay();
   }
