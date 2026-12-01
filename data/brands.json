@@ -104,5 +104,12 @@
     "logo": null,
     "color": "#242424",
     "description": "AI agents for customer service."
+  },
+  "Runware": {
+    "match": "Runware",
+    "url": "https://runware.ai/",
+    "logo": null,
+    "color": "#111111",
+    "description": "One API for running AI models."
   }
 }
