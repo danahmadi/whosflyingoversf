@@ -118,5 +118,12 @@
     "logo": null,
     "color": "#111111",
     "description": "Generates and maintains APIs for software that lacks one."
+  },
+  "Firmable": {
+    "match": "Firmable",
+    "url": "https://firmable.ai/",
+    "logo": null,
+    "color": "#242424",
+    "description": "Sales intelligence and business data software."
   }
 }

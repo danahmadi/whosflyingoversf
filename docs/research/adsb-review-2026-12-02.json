@@ -1,0 +1,67 @@
+{
+  "reviewed_on": "2026-12-02",
+  "baseline_main": "9ebc6e0dee318075e2423f8e8ca750ce61931b7b",
+  "previous_manifest": "docs/research/adsb-review-2026-12-01.json",
+  "adjacent_utc_archive": {
+    "date": "2026-11-30",
+    "tracked_trace_count": 0,
+    "source": "previous manifest"
+  },
+  "archive": {
+    "utc_date": "2026-12-01",
+    "release": "https://github.com/adsblol/globe_history_2026/releases/tag/v2026.12.01-planes-readsb-prod-0",
+    "assets": [
+      {
+        "name": "v2026.12.01-planes-readsb-prod-0.tar.aa",
+        "size": 2000000000,
+        "url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.12.01-planes-readsb-prod-0/v2026.12.01-planes-readsb-prod-0.tar.aa"
+      },
+      {
+        "name": "v2026.12.01-planes-readsb-prod-0.tar.ab",
+        "size": 1519665152,
+        "url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.12.01-planes-readsb-prod-0/v2026.12.01-planes-readsb-prod-0.tar.ab"
+      }
+    ],
+    "traces": {
+      "trace_full_a2ca97.json": {
+        "tail": "N2792P",
+        "sha256": "ca8482571d51c9c386f76fcdae74e0bda752ec81d5539e382543d66a65dff194"
+      },
+      "trace_full_ad9518.json": {
+        "tail": "N97413",
+        "sha256": "913d854d777d01fc7d02bc73d02c7c6998e92d750a4669ce175cfd7efb4cf4d5"
+      }
+    }
+  },
+  "detector": {
+    "path": "scripts/detect.py",
+    "sha256": "787ad68595a4b24426ffec676221558ed64e78e1ed5bd28ea158f4cfce7709d7",
+    "method": "Existing detector on extracted seven-registration traces; previous adjacent UTC archive had no matching traces, so there were no prior-day samples to combine. Detector merges and deduplicates timestamps by aircraft."
+  },
+  "results": {
+    "candidate_partial_boundary_day": {
+      "tail": "N2792P",
+      "date": "2026-12-01",
+      "start_pt": "13:39",
+      "end_pt": "15:59",
+      "hours_over_sf": 2.34,
+      "reason": "December 1 Pacific day ends after the UTC archive boundary. December 2 UTC archive unavailable; do not publish partial track as complete. Open PR #31 proposes a partial track; no advertiser identity follows from it."
+    },
+    "new_tracks_published": 0,
+    "corrected_tracks": 0
+  },
+  "next_archive": {
+    "utc_date": "2026-12-02",
+    "release": "https://github.com/adsblol/globe_history_2026/releases/tag/v2026.12.02-planes-readsb-prod-0",
+    "api_status": 404
+  },
+  "coverage": {
+    "end_exclusive_utc": "2026-12-02T00:00:00Z",
+    "end_exclusive_pacific": "2026-12-01T16:00:00-08:00",
+    "last_complete_pacific_day": "2026-11-30"
+  },
+  "limitations": [
+    "December 1 Pacific after 16:00 requires the next archive; the candidate is incomplete.",
+    "Selected registrations do not establish all flights or advertiser identity."
+  ]
+}
