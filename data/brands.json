@@ -105,6 +105,13 @@
     "color": "#242424",
     "description": "AI agents for customer service."
   },
+  "Supergood": {
+    "match": "Supergood",
+    "url": "https://supergood.ai/",
+    "logo": null,
+    "color": "#111111",
+    "description": "Generates and maintains APIs for software that lacks one."
+  },
   "Firmable": {
     "match": "Firmable",
     "url": "https://firmable.ai/",
