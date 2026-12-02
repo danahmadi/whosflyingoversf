@@ -1,0 +1,53 @@
+{
+  "reviewed_on": "2026-12-01",
+  "baseline_main": "64c5c5e6998cf555247191b015531c1ad0b3167c",
+  "previous_manifest": "docs/research/adsb-review-2026-11-30.json",
+  "adjacent_utc_archive": {
+    "date": "2026-11-29",
+    "previously_reviewed": true,
+    "tracked_trace_count": 0
+  },
+  "archive": {
+    "utc_date": "2026-11-30",
+    "release": "https://github.com/adsblol/globe_history_2026/releases/tag/v2026.11.30-planes-readsb-prod-0",
+    "assets": [
+      {
+        "name": "v2026.11.30-planes-readsb-prod-0.tar.aa",
+        "size": 2000000000,
+        "url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.11.30-planes-readsb-prod-0/v2026.11.30-planes-readsb-prod-0.tar.aa"
+      },
+      {
+        "name": "v2026.11.30-planes-readsb-prod-0.tar.ab",
+        "size": 1476247552,
+        "url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.11.30-planes-readsb-prod-0/v2026.11.30-planes-readsb-prod-0.tar.ab"
+      }
+    ],
+    "traces": {},
+    "extraction": "Both parts downloaded at listed sizes, concatenated into a streaming tar reader; archive scanned fully for trace_full files of the seven detector registrations."
+  },
+  "detector": {
+    "path": "scripts/detect.py",
+    "sha256": "787ad68595a4b24426ffec676221558ed64e78e1ed5bd28ea158f4cfce7709d7",
+    "status": "Empty trace input; detector exited 2 without changing output. No matching files from either adjacent archive to combine or deduplicate."
+  },
+  "next_archive": {
+    "utc_date": "2026-12-01",
+    "release": "https://github.com/adsblol/globe_history_2026/releases/tag/v2026.12.01-planes-readsb-prod-0",
+    "api_status": 404
+  },
+  "coverage": {
+    "end_exclusive_utc": "2026-12-01T00:00:00Z",
+    "end_exclusive_pacific": "2026-11-30T16:00:00-08:00",
+    "last_complete_pacific_day": "2026-11-29"
+  },
+  "results": {
+    "new_tracks": 0,
+    "corrected_tracks": 0,
+    "baseline_track_count": 95
+  },
+  "limitations": [
+    "Only seven tracked aircraft were searched; absence of trace files does not establish no flights.",
+    "November 30 Pacific coverage is partial after 16:00; retry next UTC archive.",
+    "Anonymous or unlisted aircraft were not searched."
+  ]
+}
