@@ -77,7 +77,7 @@ class ArchiveTests(unittest.TestCase):
             for directory in ('data','scripts','site'):shutil.copytree(ROOT/directory,root/directory)
             path=root/'data/sightings.csv'
             with path.open(newline='') as handle:rows=list(csv.DictReader(handle))
-            row=dict(rows[-1],date_pt='2026-11-01',date_precision='day',location='sf',confidence='high',notes='</script><script>/*probe*/</script>',banner_text='<img src=x onerror=alert(1)>')
+            row=dict(rows[-1],date_pt='2026-12-31',date_precision='day',location='sf',confidence='high',notes='</script><script>/*probe*/</script>',banner_text='<img src=x onerror=alert(1)>')
             rows.append(row)
             with path.open('w',newline='') as f:
                 writer=csv.DictWriter(f,fieldnames=FIELDS);writer.writeheader();writer.writerows(rows)
@@ -85,8 +85,8 @@ class ArchiveTests(unittest.TestCase):
             html=(root/'site/index.html').read_text()
             self.assertNotIn('<script>/*probe*/</script>',html)
             self.assertNotIn('<img src=x onerror=alert(1)>',html)
-            self.assertIn('2026-11-01',html)
-            self.assertIn('Latest report: Nov 1, 2026',html)
+            self.assertIn('2026-12-31',html)
+            self.assertIn('Latest report: Dec 31, 2026',html)
 
 class StatsPageTests(unittest.TestCase):
     def test_stats_page_shows_fuel_and_co2_estimates_and_is_linked(self):
