@@ -9,7 +9,7 @@ Baseline main: `9ebc6e0dee318075e2423f8e8ca750ce61931b7b`. This report separates
 - [Open PR #31](https://github.com/danahmadi/whosflyingoversf/pull/31) separately proposes a Supergood sighting and a partial December 1 N2792P route. The original X post could not be opened here, and it was not duplicated. [Open PR #29](https://github.com/danahmadi/whosflyingoversf/pull/29) separately proposes Runware sightings. Neither PR is merged as part of this review.
 - Searches of indexed web, news, Reddit and LinkedIn covered November 23 through December 2, overlapping the November 30 source review by seven days. Search and direct social access are incomplete; direct X access failed. GitHub issue search returned no issues. No email submissions were reviewed and no outreach was sent. Vendor and price references were not changed; the last full public vendor review was November 30.
 
-The site now has **43 dated brand-days and 11 undated reports**; the latest confirmed dated sighting remains **October 21, 2026**. No aircraft-to-advertiser link was added.
+This review retains the existing source evidence and estimates. The site now has **43 dated brand-days and 11 undated reports**; the latest confirmed dated sighting remains **October 21, 2026**. No aircraft-to-advertiser link was added.
 
 ## Flight archive
 
