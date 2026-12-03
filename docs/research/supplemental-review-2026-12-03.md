@@ -10,8 +10,12 @@ Because the user-supplied source could not be read, the source-review checkpoint
 
 ## Flight archive status
 
-The December 2 UTC release API returned 200 with two assets (2,000,000,000 and 1,571,304,448 bytes). The December 3 UTC release returned 404. Extraction of the December 1 and 2 UTC archives is in progress; this report does not yet advance the previously committed coverage boundary of December 1 at 16:00 Pacific, exclusive. Missing releases or matching traces do not establish that no flights occurred.
+Both parts of the December 1 and December 2 UTC archives were downloaded at the published sizes and scanned for the seven registrations in the detector. Adjacent traces were combined and absolute timestamps deduplicated by the existing detector. The [manifest](adsb-review-2026-12-03.json) records asset URLs, trace SHA-256 values and the detector version.
+
+The existing December 1 N2792P route was truncated at the UTC boundary. The combined traces extend its SF endpoint from **15:59 to 16:01 Pacific**, observed SF time from **2.34 to 2.37 hours**, and total airborne time from **3.16 to 3.90 hours**; the route grows from 1,867 to 1,886 points. No new qualifying track was found. A corrected full dataset and generated site file were prepared and tested in the cloud, preserving the other 95 records. The authenticated GitHub file write for the 4.48 MB flight file timed out; a Git blob creation retry also failed when the connector runtime was replaced. The correction is **not committed** and must be retried. No advertiser can be assigned from the track.
+
+The December 2 UTC scan gives an observed archive window ending **December 2 at 16:00 Pacific, exclusive**, with December 1 the last complete Pacific day. The December 3 UTC release API returned 404. Because the correction is not published, retain the previous committed checkpoint of **December 1 at 16:00 Pacific, exclusive**, and retry the overlap. Selected registrations and missing releases do not establish that no flights occurred.
 
 ## Validation
 
-On the unchanged main checkout, the site build, 17 Python tests and 14 JavaScript tests passed. The only proposed data change is an audit entry for the inaccessible Reddit lead; no sighting or track has been added or corrected.
+The build, 17 Python tests and 14 JavaScript tests passed in the cloud with the proposed correction. A separate validation passed for the audit entry. The PR contains the audit entry and review documentation only; the flight correction remains uncommitted.
