@@ -1,0 +1,93 @@
+{
+  "reviewed_on": "2026-12-03",
+  "baseline_main": "1d5f6539591639d5580f7e5823ae11af8eb915e7",
+  "previous_manifest": "docs/research/adsb-review-2026-12-02.json",
+  "archives": [
+    {
+      "utc_date": "2026-12-01",
+      "assets": [
+        {
+          "name": "v2026.12.01-planes-readsb-prod-0.tar.aa",
+          "size": 2000000000,
+          "url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.12.01-planes-readsb-prod-0/v2026.12.01-planes-readsb-prod-0.tar.aa"
+        },
+        {
+          "name": "v2026.12.01-planes-readsb-prod-0.tar.ab",
+          "size": 1519665152,
+          "url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.12.01-planes-readsb-prod-0/v2026.12.01-planes-readsb-prod-0.tar.ab"
+        }
+      ],
+      "traces": {
+        "a2ca97": "ca8482571d51c9c386f76fcdae74e0bda752ec81d5539e382543d66a65dff194",
+        "ad9518": "913d854d777d01fc7d02bc73d02c7c6998e92d750a4669ce175cfd7efb4cf4d5"
+      }
+    },
+    {
+      "utc_date": "2026-12-02",
+      "assets": [
+        {
+          "name": "v2026.12.02-planes-readsb-prod-0.tar.aa",
+          "size": 2000000000,
+          "url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.12.02-planes-readsb-prod-0/v2026.12.02-planes-readsb-prod-0.tar.aa"
+        },
+        {
+          "name": "v2026.12.02-planes-readsb-prod-0.tar.ab",
+          "size": 1571304448,
+          "url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.12.02-planes-readsb-prod-0/v2026.12.02-planes-readsb-prod-0.tar.ab"
+        }
+      ],
+      "traces": {
+        "a2ca97": "3c86e91cb97b4be59eca554200eb131330e01621f8a85a678e3c990ee060e9e6",
+        "a783b4": "9f82951eaef04d1f1affa8916508b27d7a4d7edf7359b12e306ba672c6c3b012",
+        "ad9518": "d2e74f8f964224dfea91f82f658336889581c194be215b5f7bbfc2ba52d280e5"
+      }
+    }
+  ],
+  "detector": {
+    "path": "scripts/detect.py",
+    "sha256": "787ad68595a4b24426ffec676221558ed64e78e1ed5bd28ea158f4cfce7709d7",
+    "method": "Existing detector combines adjacent UTC archives and deduplicates absolute timestamps."
+  },
+  "result": {
+    "new_tracks": 0,
+    "pending_correction": {
+      "date": "2026-12-01",
+      "tail": "N2792P",
+      "end_pt": {
+        "old": "15:59",
+        "new": "16:01"
+      },
+      "hours_over_sf": {
+        "old": 2.34,
+        "new": 2.37
+      },
+      "airborne_hours": {
+        "old": 3.16,
+        "new": 3.9
+      },
+      "track_points": {
+        "old": 1867,
+        "new": 1886
+      },
+      "status": "Prepared and tested locally in cloud, not committed; authenticated large-file and Git blob writes timed out. Retry both archive overlap and full correction."
+    }
+  },
+  "observed_window": {
+    "utc_end_exclusive": "2026-12-03T00:00:00Z",
+    "pacific_end_exclusive": "2026-12-02T16:00:00-08:00",
+    "last_complete_pacific_day": "2026-12-01"
+  },
+  "checkpoint_retained": {
+    "pacific_end_exclusive": "2026-12-01T16:00:00-08:00",
+    "reason": "Correction not published; replay pending archives."
+  },
+  "next_archive": {
+    "utc_date": "2026-12-03",
+    "api_status": 404,
+    "url": "https://github.com/adsblol/globe_history_2026/releases/tag/v2026.12.03-planes-readsb-prod-0"
+  },
+  "limitations": [
+    "Only seven tracked registrations searched; absence of matching traces does not mean no flights.",
+    "Advertiser identity is not established by the route."
+  ]
+}
