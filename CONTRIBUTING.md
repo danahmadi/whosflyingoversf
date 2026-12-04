@@ -32,6 +32,8 @@ Commit the source data and regenerated files. Review the Vercel preview, includi
 
 ## Aircraft tracks
 
-A same-day sighting does not prove that a particular aircraft carried that advertiser's banner. Keep flight candidates separate from confirmed sightings. The map lists possible same-day brands without assigning the flight to one of them.
+Use the best-supported match when the evidence points to a route, even if it cannot establish a tail number. Label it **Likely** when a firsthand sighting links the replay directly, or when the reported time, location, and route line up and there is no equally plausible alternative. Use **Possible** for a weaker candidate and state why. A shared date alone is not a match.
+
+Keep the banner sighting, route attribution, and aircraft identity separate. For an external replay, add a source row for the existing brand-day labeled `Flight replay (likely match)` or `Flight replay (possible match)` and explain the basis in `notes`. Only add map geometry when actual positions are available. A temporary non-ICAO ID is not a registration.
 
 Do not include private contact details or information about bystanders. Attach only photos you have permission to share.
