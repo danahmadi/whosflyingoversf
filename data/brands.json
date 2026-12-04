@@ -125,5 +125,12 @@
     "logo": null,
     "color": "#242424",
     "description": "Sales intelligence and business data software."
+  },
+  "Adside": {
+    "match": "Adside",
+    "url": "https://flyadside.ai/",
+    "logo": null,
+    "color": "#242424",
+    "description": "AI agents for managing paid advertising."
   }
 }
