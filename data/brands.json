@@ -132,5 +132,12 @@
     "logo": null,
     "color": "#242424",
     "description": "AI agents for managing paid advertising."
+  },
+  "boob.horse": {
+    "match": "boob.horse",
+    "url": "https://boob.horse/",
+    "logo": null,
+    "color": "#111111",
+    "description": "Crowd-voted airplane banner project from an anonymous San Francisco group."
   }
 }
